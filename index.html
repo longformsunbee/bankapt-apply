@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>입주 대출 자료 받기 | 뱅크아파트</title>
+<meta name="description" content="우리 단지 입주 대출 자료를 메일 한 통으로 받아보세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#15202B;--sub:#4A5563;--body:#2C3742;--line:#E3E6EA;--field:#CBD1D8;--brand:#1F4E8C;--brand-dark:#163A69;--brand-soft:#E4ECF6;--req:#B42318;--bg:#F5F6F8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;-webkit-text-size-adjust:100%}
+  a{color:var(--brand)}a:hover{color:var(--brand-dark)}
+  .wrap{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg)}
+  header{height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--line)}
+  header b{font-size:16px;color:var(--brand)} header span{font-size:13px;color:var(--sub)}
+  .hero{padding:28px 20px 8px;display:flex;flex-direction:column;gap:10px}
+  .eyebrow{font-size:13px;font-weight:500;color:var(--brand)}
+  h1{margin:0;font-size:25px;line-height:1.35}
+  .lead{margin:0;font-size:15px;line-height:1.6;color:var(--sub)}
+  main{padding:20px;display:flex;flex-direction:column;gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  h2{margin:0;font-size:15px}
+  .card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--body);display:flex;flex-direction:column;gap:8px}
+  .link{font-size:14px;font-weight:500}
+  fieldset{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+  legend,.q{padding:0;margin-bottom:10px;font-size:16px;font-weight:700}
+  .tag{font-size:13px;font-weight:500;color:var(--sub)} .tag.req{color:var(--req)}
+  .opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;background:#fff;border:1px solid var(--field);border-radius:10px;font-size:15px;cursor:pointer}
+  .opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .grid .opt{min-height:48px;padding:8px 12px;gap:10px;font-size:14px}
+  input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--brand);flex:none}
+  input[type=email]{height:52px;width:100%;padding:0 16px;border:1px solid #A9B2BC;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  input[type=email]:focus,.opt:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+  .help{margin:0;font-size:13px;line-height:1.5;color:var(--sub)}
+  .agree{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:500;line-height:1.45;cursor:pointer}
+  dl{margin:0 0 0 30px;display:grid;grid-template-columns:64px 1fr;gap:6px 8px;font-size:13px;line-height:1.5;color:var(--body)}
+  dt{color:var(--sub)} dd{margin:0}
+  .indent{margin:0 0 0 30px}
+  hr{border:0;height:1px;background:var(--line);margin:4px 0}
+  .error{display:none;margin:0;padding:12px 14px;border-radius:10px;background:#FDECEA;color:#8A1C12;font-size:14px;line-height:1.5}
+  .error.show{display:block}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--brand-dark);color:#fff}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand);height:52px;font-size:16px}
+  .btn.ghost:hover{background:var(--brand-soft);color:var(--brand)}
+  .note{margin:0;font-size:13px;line-height:1.6;color:var(--sub);text-align:center}
+  footer{border-top:1px solid var(--line);padding-top:16px;font-size:12px;line-height:1.6;color:var(--sub)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #done{display:none} #done.show{display:block}
+  .done-top{padding:36px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .check{width:64px;height:64px;border-radius:32px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center}
+  .mail{background:var(--bg);border-radius:8px;padding:12px;font-size:14px;line-height:1.5}
+  .code{align-self:flex-start;padding:8px 14px;border:1px solid var(--brand);border-radius:8px;font-size:18px;font-weight:700;letter-spacing:.5px;color:var(--brand)}
+  .plain{display:flex;align-items:center;justify-content:center;height:48px;font-size:14px;color:var(--sub);background:none;border:0;font-family:inherit;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><b>뱅크아파트</b><span>자료 발송 담당</span></header>
+
+  <!-- ① 신청 화면 -->
+  <div id="formView">
+    <div class="hero">
+      <span class="eyebrow">입주 대출 자료 받기</span>
+      <h1>우리 단지 입주 대출 자료,<br>메일 한 통으로 받아보세요</h1>
+      <p class="lead">6개 금융기관 대출모집인의 공식 안내장과 명함을 모아 보내드립니다.</p>
+    </div>
+
+    <main>
+      <section class="card">
+        <h2>먼저 알아두세요</h2>
+        <ul>
+          <li>뱅크아파트는 <b>대출 상담·중개를 하지 않습니다.</b> 자료만 보내드리고, 상담은 각 기관에 등록된 대출모집인이 직접 합니다.</li>
+          <li>자료는 기관 이름 가나다순으로 담습니다.<br>농협 · 산림조합 · 새마을금고 · 수협 · 수협은행 · 신협</li>
+        </ul>
+        <a class="link verify-link" href="https://blog.naver.com/bankapt77" target="_blank" rel="noopener">대출모집인 등록 조회하는 법 보기 →</a>
+      </section>
+
+      <form id="applyForm" novalidate>
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <fieldset>
+            <legend>1. 단지를 골라 주세요 <span class="tag req">필수</span></legend>
+            <label class="opt"><input type="radio" name="apt" value="hoban">인천 호반써밋 파크에디션</label>
+            <label class="opt"><input type="radio" name="apt" value="goyang">고양 한강풍경채어바니티</label>
+            <label class="opt"><input type="radio" name="apt" value="illumi">부천 일루미스테이트</label>
+            <label class="opt"><input type="radio" name="apt" value="etc">다른 단지 (메일로 단지명을 알려 주세요)</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. 어떤 자료가 필요하세요? <span class="tag">선택 · 여러 개 가능</span></legend>
+            <div class="grid">
+              <label class="opt"><input type="checkbox" name="need" value="jangeum">잔금(집단)대출</label>
+              <label class="opt"><input type="checkbox" name="need" value="jeonse">전세대출</label>
+              <label class="opt"><input type="checkbox" name="need" value="refi">갈아타기(대환)</label>
+              <label class="opt"><input type="checkbox" name="need" value="unsure">아직 모르겠어요</label>
+            </div>
+          </fieldset>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="email" class="q" style="margin:0">3. 자료 받을 이메일 <span class="tag req">필수</span></label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="example@email.com">
+            <p class="help">받는 정보는 이메일 주소 하나뿐입니다. 이름이나 전화번호는 묻지 않아요.</p>
+          </div>
+
+          <!-- 스팸 방지용 숨은 칸: 사람은 보지 못하고, 자동 프로그램만 채웁니다 -->
+          <div class="hp" aria-hidden="true"><label>웹사이트<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <section class="card" style="gap:16px">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <label class="agree"><input type="checkbox" name="consent" value="yes"><span><span style="color:var(--req)">[필수]</span> 개인정보 수집·이용에 동의합니다</span></label>
+              <dl>
+                <dt>수집 항목</dt><dd>이메일 주소</dd>
+                <dt>목적</dt><dd>요청하신 대출 자료 발송</dd>
+                <dt>보유 기간</dt><dd>[법률 검토 후 확정]</dd>
+              </dl>
+              <p class="help indent" style="font-size:12px">동의하지 않으셔도 되지만, 그러면 자료를 보내드릴 수 없어요.</p>
+            </div>
+            <hr>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label class="agree"><input type="checkbox" name="alert" value="yes"><span><span style="color:var(--sub)">[선택]</span> 입주지정기간 끝나기 7일 전에 알림 메일 받기</span></label>
+              <p class="help indent">고른 단지의 잔금 마감 전에 딱 한 번 알려드려요. 언제든 수신을 끊을 수 있어요.</p>
+            </div>
+          </section>
+
+          <p id="error" class="error" role="alert"></p>
+
+          <button id="submitBtn" class="btn" type="submit">자료 메일로 받기</button>
+
+          <p class="note">평일 09:00–18:00 신청은 30분 안에 보내드려요.<br>그 밖의 시간은 다음 영업일 오전에 보내드려요.</p>
+
+          <footer>뱅크아파트공인중개사사무소 · 자료 발송 담당<br>대출 상담과 심사는 각 금융기관 대출모집인이 합니다.<br><a href="#" id="privacyLink">개인정보 처리방침</a></footer>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- ② 신청 완료 화면 -->
+  <div id="done" aria-live="polite">
+    <div class="done-top">
+      <div class="check"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F4E8C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1 style="font-size:24px" tabindex="-1" id="doneTitle">신청이 접수됐어요</h1>
+      <p class="lead"><b style="color:var(--ink)" id="doneApt"></b> 자료를<br>입력하신 이메일로 보내드릴게요.</p>
+    </div>
+    <main style="padding-top:0;gap:14px">
+      <section class="card">
+        <h2>이런 메일이 갑니다</h2>
+        <div class="mail" id="doneSubject"></div>
+        <ul>
+          <li>평일 09:00–18:00 신청은 30분 안에 보내드려요.</li>
+          <li>메일이 안 보이면 스팸함을 확인해 주세요.</li>
+        </ul>
+      </section>
+      <section class="card" style="gap:10px">
+        <h2>상담사에게 전화할 때</h2>
+        <p style="margin:0;font-size:14px;line-height:1.6;color:var(--body)">아래 자료 코드를 말씀해 주세요. 어느 단지 자료를 보고 전화하셨는지 바로 알 수 있어요.</p>
+        <div class="code" id="doneCode"></div>
+      </section>
+      <a class="btn ghost verify-link" href="https://blog.naver.com/bankapt77" target="_blank" rel="noopener">대출모집인 등록 조회하는 법 보기</a>
+      <button class="plain" type="button" id="againBtn">다른 단지 자료도 받기</button>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ===== 설정: 설치 방법 안내서 4단계에서 받은 웹 앱 주소를 붙여 넣으세요 ===== */
+const ENDPOINT = 'PASTE_YOUR_WEB_APP_URL_HERE';
+/* =========================================================================== */
+
+const APT_NAMES = {
+  hoban: '인천 호반써밋 파크에디션',
+  goyang: '고양 한강풍경채어바니티',
+  illumi: '부천 일루미스테이트',
+  etc: '선택하신 단지'
+};
+
+const form = document.getElementById('applyForm');
+const errorBox = document.getElementById('error');
+const submitBtn = document.getElementById('submitBtn');
+
+function showError(msg) {
+  errorBox.textContent = msg;
+  errorBox.classList.add('show');
+  errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  errorBox.classList.remove('show');
+
+  const data = new FormData(form);
+  const email = (data.get('email') || '').trim();
+
+  if (!data.get('apt')) return showError('단지를 골라 주세요.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError('이메일 주소를 다시 확인해 주세요.');
+  if (data.get('consent') !== 'yes') return showError('자료를 보내드리려면 [필수] 개인정보 수집·이용에 동의해 주세요.');
+  if (ENDPOINT.startsWith('PASTE_')) return showError('아직 접수 주소가 연결되지 않았어요. (관리자: 설치 방법 4단계)');
+
+  data.set('email', email);
+  submitBtn.disabled = true;
+  submitBtn.textContent = '보내는 중…';
+
+  try {
+    const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'fail');
+    showDone(data.get('apt'), out.code);
+  } catch (err) {
+    showError('접수 중 문제가 생겼어요. 잠시 후 다시 눌러 주시거나, 카카오톡 채널 \'뱅크아파트\'로 알려 주세요.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = '자료 메일로 받기';
+  }
+});
+
+function showDone(aptKey, code) {
+  const name = APT_NAMES[aptKey] || '선택하신 단지';
+  document.getElementById('doneApt').textContent = name;
+  document.getElementById('doneSubject').textContent = '[뱅크아파트] ' + name + ' 입주 대출 자료';
+  document.getElementById('doneCode').textContent = code || '';
+  document.getElementById('formView').style.display = 'none';
+  document.getElementById('done').classList.add('show');
+  window.scrollTo(0, 0);
+  document.getElementById('doneTitle').focus();
+}
+
+document.getElementById('againBtn').addEventListener('click', () => {
+  form.reset();
+  document.getElementById('done').classList.remove('show');
+  document.getElementById('formView').style.display = '';
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
