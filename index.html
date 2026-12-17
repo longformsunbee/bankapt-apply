@@ -30,10 +30,17 @@
   .opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;background:#fff;border:1px solid var(--field);border-radius:10px;font-size:15px;cursor:pointer}
   .opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .grid .opt{min-height:48px;padding:8px 12px;gap:10px;font-size:14px}
+  .grid .opt{min-height:48px;padding:8px 10px;gap:8px;font-size:14px;line-height:1.35;word-break:keep-all}
+  .grid .full{grid-column:1/-1}
   input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--brand);flex:none}
-  input[type=email]{height:52px;width:100%;padding:0 16px;border:1px solid #A9B2BC;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
-  input[type=email]:focus,.opt:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+  input[type=email],input[type=text],input[type=search]{height:52px;width:100%;padding:0 16px;border:1px solid #A9B2BC;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  input[type=email]:focus,input[type=text]:focus,input[type=search]:focus,.opt:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+  [hidden]{display:none!important}
+  .apt-list{display:flex;flex-direction:column;gap:10px}
+  .grp{margin:6px 0 -2px;font-size:13px;font-weight:700;color:var(--sub)}
+  .nm{display:flex;flex-direction:column;gap:2px;line-height:1.35;word-break:keep-all}
+  .nm small{font-size:12.5px;color:var(--sub);font-weight:400}
+  #aptMore{height:40px;align-self:flex-start;padding:0}
   .help{margin:0;font-size:13px;line-height:1.5;color:var(--sub)}
   .agree{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:500;line-height:1.45;cursor:pointer}
   dl{margin:0 0 0 30px;display:grid;grid-template-columns:64px 1fr;gap:6px 8px;font-size:13px;line-height:1.5;color:var(--body)}
@@ -84,10 +91,15 @@
         <div style="display:flex;flex-direction:column;gap:24px">
           <fieldset>
             <legend>1. 단지를 골라 주세요 <span class="tag req">필수</span></legend>
-            <label class="opt"><input type="radio" name="apt" value="hoban">인천 호반써밋 파크에디션</label>
-            <label class="opt"><input type="radio" name="apt" value="goyang">고양 한강풍경채어바니티</label>
-            <label class="opt"><input type="radio" name="apt" value="illumi">부천 일루미스테이트</label>
-            <label class="opt"><input type="radio" name="apt" value="etc">다른 단지 (메일로 단지명을 알려 주세요)</label>
+            <!-- 단지 목록은 구글 시트 '단지' 탭에서 불러옵니다. 아래 스크립트의 FALLBACK_APTS는 불러오기 실패 때만 씁니다. -->
+            <input id="aptSearch" type="search" placeholder="단지명이나 지역으로 찾기" aria-label="단지 찾기" autocomplete="off" hidden>
+            <div id="aptList" class="apt-list"></div>
+            <p id="aptEmpty" class="help" hidden>찾는 단지가 없어요. 아래 '다른 단지'를 골라 주세요.</p>
+            <div id="aptEtc" class="apt-list">
+              <label class="opt"><input type="radio" name="apt" value="etc"><span class="nm">다른 단지<small>목록에 없는 단지</small></span></label>
+              <input id="aptOther" name="aptOther" type="text" maxlength="60" placeholder="단지명을 적어 주세요 (선택)" aria-label="다른 단지 이름" hidden>
+            </div>
+            <button id="aptMore" class="plain" type="button" hidden>다른 단지 고르기</button>
           </fieldset>
 
           <fieldset>
@@ -96,7 +108,10 @@
               <label class="opt"><input type="checkbox" name="need" value="jangeum">잔금(집단)대출</label>
               <label class="opt"><input type="checkbox" name="need" value="jeonse">전세대출</label>
               <label class="opt"><input type="checkbox" name="need" value="refi">갈아타기(대환)</label>
-              <label class="opt"><input type="checkbox" name="need" value="unsure">아직 모르겠어요</label>
+              <label class="opt"><input type="checkbox" name="need" value="depositReturn"><span>임차보증금<wbr>반환대출</span></label>
+              <label class="opt"><input type="checkbox" name="need" value="mortgage">일반담보대출</label>
+              <label class="opt"><input type="checkbox" name="need" value="bizApt"><span>사업자<wbr>아파트대출</span></label>
+              <label class="opt full"><input type="checkbox" name="need" value="unsure">아직 모르겠어요</label>
             </div>
           </fieldset>
 
@@ -113,16 +128,11 @@
             <div style="display:flex;flex-direction:column;gap:10px">
               <label class="agree"><input type="checkbox" name="consent" value="yes"><span><span style="color:var(--req)">[필수]</span> 개인정보 수집·이용에 동의합니다</span></label>
               <dl>
-                <dt>수집 항목</dt><dd>이메일 주소 (함께 저장: 고른 단지, 필요한 자료, 알림 동의 여부)</dd>
+                <dt>수집 항목</dt><dd>이메일 주소 (함께 저장: 고른 단지, 필요한 자료)</dd>
                 <dt>목적</dt><dd>요청하신 대출 자료 발송</dd>
                 <dt>보유 기간</dt><dd>1년</dd>
               </dl>
               <p class="help indent" style="font-size:12px">동의하지 않으셔도 되지만, 그러면 자료를 보내드릴 수 없어요.</p>
-            </div>
-            <hr>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <label class="agree"><input type="checkbox" name="alert" value="yes"><span><span style="color:var(--sub)">[선택]</span> 입주지정기간 끝나기 7일 전에 알림 메일 받기</span></label>
-              <p class="help indent">고른 단지의 잔금 마감 전에 딱 한 번 알려드려요. 언제든 수신을 끊을 수 있어요.</p>
             </div>
           </section>
 
@@ -170,16 +180,118 @@
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycby3kr8rE5WNYpq1cAMN18tb0fb_brWDsLte1NdjyMdcKaJWXoRP0qyFmKjAlu6Y74c5/exec';
 /* =========================================================================== */
 
-const APT_NAMES = {
-  hoban: '인천 호반써밋 파크에디션',
-  goyang: '고양 한강풍경채어바니티',
-  illumi: '부천 일루미스테이트',
-  etc: '선택하신 단지'
-};
+/* 시트에서 목록을 못 불러올 때만 쓰는 기본 목록 */
+const FALLBACK_APTS = [
+  { code: 'hoban',  name: '인천 호반써밋 파크에디션', region: '인천', desc: '', show: true },
+  { code: 'goyang', name: '고양 한강풍경채어바니티',  region: '경기', desc: '', show: true },
+  { code: 'illumi', name: '부천 일루미스테이트',      region: '경기', desc: '', show: true }
+];
+const SEARCH_FROM = 6;   // 보이는 단지가 이 수 이상이면 검색칸과 지역 묶음을 켭니다
 
 const form = document.getElementById('applyForm');
 const errorBox = document.getElementById('error');
 const submitBtn = document.getElementById('submitBtn');
+const aptList = document.getElementById('aptList');
+const aptSearch = document.getElementById('aptSearch');
+const aptEmpty = document.getElementById('aptEmpty');
+const aptEtc = document.getElementById('aptEtc');
+const aptOther = document.getElementById('aptOther');
+const aptMore = document.getElementById('aptMore');
+
+let apts = FALLBACK_APTS;
+const linkedApt = new URLSearchParams(location.search).get('apt') || '';
+let collapsed = false;   // 블로그 링크로 들어와 고른 단지 하나만 보여 주는 중
+let touched = false;     // 손님이 직접 단지를 눌렀는지
+
+const norm = (s) => String(s || '').replace(/\s+/g, '').toLowerCase();
+const findApt = (code) => apts.find((a) => a.code === code);
+
+function aptOption(a, checked) {
+  const label = document.createElement('label');
+  label.className = 'opt';
+  const input = document.createElement('input');
+  input.type = 'radio'; input.name = 'apt'; input.value = a.code; input.checked = checked;
+  const nm = document.createElement('span');
+  nm.className = 'nm';
+  nm.append(a.name);
+  if (a.desc) { const sm = document.createElement('small'); sm.textContent = a.desc; nm.append(sm); }
+  label.append(input, nm);
+  return label;
+}
+
+function renderApts() {
+  const current = (form.querySelector('input[name=apt]:checked') || {}).value
+    || (!touched && findApt(linkedApt) ? linkedApt : '');
+  aptList.replaceChildren();
+
+  if (collapsed && !findApt(current)) collapsed = false;
+  if (collapsed) {
+    aptList.append(aptOption(findApt(current), true));
+    aptSearch.hidden = true; aptEmpty.hidden = true; aptEtc.hidden = true; aptMore.hidden = false;
+    return;
+  }
+  aptMore.hidden = true; aptEtc.hidden = false;
+
+  // 숨긴 단지는 목록에서 빼되, 링크로 들어와 이미 고른 단지는 남겨 둡니다
+  const visible = apts.filter((a) => a.show || a.code === current);
+  const big = visible.length >= SEARCH_FROM;
+  aptSearch.hidden = !big;
+  const q = big ? norm(aptSearch.value) : '';
+  const shown = visible.filter((a) => !q || norm(a.name + a.region + a.desc).includes(q) || a.code === current);
+
+  let lastRegion = null;
+  shown.forEach((a) => {
+    if (big && a.region !== lastRegion) {
+      const h = document.createElement('p');
+      h.className = 'grp'; h.textContent = a.region;
+      aptList.append(h);
+      lastRegion = a.region;
+    }
+    aptList.append(aptOption(a, a.code === current));
+  });
+  aptEmpty.hidden = !(q && !shown.some((a) => a.code !== current));
+}
+
+function sortForGroups(list) {
+  // 지역 순서는 시트에서 처음 나온 순서를 따릅니다
+  const first = {};
+  list.forEach((a, i) => { if (!(a.region in first)) first[a.region] = i; });
+  return list.map((a, i) => [a, i]).sort((x, y) => (first[x[0].region] - first[y[0].region]) || (x[1] - y[1])).map((x) => x[0]);
+}
+
+async function loadApts() {
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch(ENDPOINT + '?action=apts', { signal: ctrl.signal });
+    clearTimeout(timer);
+    const out = await res.json();
+    if (out.ok && Array.isArray(out.apts) && out.apts.length) {
+      apts = sortForGroups(out.apts);
+      if (!touched && findApt(linkedApt)) collapsed = true;
+      renderApts();
+    }
+  } catch (err) { /* 기본 목록 그대로 사용 */ }
+}
+
+aptSearch.addEventListener('input', renderApts);
+aptMore.addEventListener('click', () => { collapsed = false; touched = true; renderApts(); aptSearch.hidden || aptSearch.focus(); });
+form.addEventListener('change', (e) => {
+  if (e.target.name !== 'apt') return;
+  touched = true;
+  aptOther.hidden = e.target.value !== 'etc';
+  if (!aptOther.hidden) aptOther.focus();
+});
+
+function startForm(useLink) {
+  touched = !useLink;
+  collapsed = useLink && !!findApt(linkedApt);
+  aptSearch.value = '';
+  aptOther.hidden = true;
+  renderApts();
+}
+startForm(true);
+if (!ENDPOINT.startsWith('PASTE_')) loadApts();
 
 function showError(msg) {
   errorBox.textContent = msg;
@@ -207,7 +319,7 @@ form.addEventListener('submit', async (e) => {
     const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(data) });
     const out = await res.json();
     if (!out.ok) throw new Error(out.error || 'fail');
-    showDone(data.get('apt'), out.code);
+    showDone(data.get('apt'), out.code, (data.get('aptOther') || '').trim());
   } catch (err) {
     showError('접수 중 문제가 생겼어요. 잠시 후 다시 눌러 주시거나, 카카오톡 채널 \'뱅크아파트\'로 알려 주세요.');
   } finally {
@@ -216,8 +328,9 @@ form.addEventListener('submit', async (e) => {
   }
 });
 
-function showDone(aptKey, code) {
-  const name = APT_NAMES[aptKey] || '선택하신 단지';
+function showDone(aptKey, code, otherName) {
+  const a = findApt(aptKey);
+  const name = a ? a.name : (otherName || '선택하신 단지');
   document.getElementById('doneApt').textContent = name;
   document.getElementById('doneSubject').textContent = '[뱅크아파트] ' + name + ' 입주 대출 자료';
   document.getElementById('doneCode').textContent = code || '';
@@ -229,6 +342,7 @@ function showDone(aptKey, code) {
 
 document.getElementById('againBtn').addEventListener('click', () => {
   form.reset();
+  startForm(false);
   document.getElementById('done').classList.remove('show');
   document.getElementById('formView').style.display = '';
   window.scrollTo(0, 0);
